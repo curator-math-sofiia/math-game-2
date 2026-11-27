@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>НМТ-Картки · Прогресії та текстові задачі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#eef4ff;
+  --ink:#121826; --ink-soft:#4b5563; --muted:#6b7280;
+  --blue:#1530e8; --blue2:#4f7bf0; --link:#2563eb;
+  --tint:#e6effd; --tint-line:#b9d0f7; --chrome:#d3e3fa;
+  --gold:#f5c24c; --gold-ink:#3a2a00;
+  --done:#1d3fe0; --done-ink:#ffffff; --card:#ffffff;
+  --green:#1f9d55; --green-bg:#e3f6eb; --red:#d9443a; --red-bg:#fde8e6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c1222; --bg2:#101a33;
+    --ink:#eef2fb; --ink-soft:#c3cbe0; --muted:#94a0bb;
+    --blue:#2f49f0; --blue2:#5b82f5; --link:#7da2ff;
+    --tint:#16223f; --tint-line:#2b3f6e; --chrome:#17264a;
+    --done:#3456f2; --card:#111a30;
+    --green:#4cd18a; --green-bg:#123325; --red:#ff7b70; --red-bg:#3a1a1a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1222; --bg2:#101a33;
+  --ink:#eef2fb; --ink-soft:#c3cbe0; --muted:#94a0bb;
+  --blue:#2f49f0; --blue2:#5b82f5; --link:#7da2ff;
+  --tint:#16223f; --tint-line:#2b3f6e; --chrome:#17264a;
+  --done:#3456f2; --card:#111a30;
+  --green:#4cd18a; --green-bg:#123325; --red:#ff7b70; --red-bg:#3a1a1a;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh;
+  font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 55%,var(--bg2) 100%);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px; margin:0 auto; padding:20px clamp(14px,3vw,46px) 40px}
+
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--chrome); border-radius:999px; padding:12px 18px}
+.brandrow{display:flex; align-items:center; gap:14px}
+.dots{display:flex; gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ef5b55}.dots i:nth-child(2){background:#f5c24c}.dots i:nth-child(3){background:#3cc35a}
+.logo{font-weight:800; font-size:26px; letter-spacing:-.04em; color:var(--ink); line-height:1}
+.logo b{display:inline-block; width:.62em; height:.62em; border:.15em solid currentColor; border-radius:50%; vertical-align:-.02em; margin:0 .02em; position:relative}
+.logo b::after{content:""; position:absolute; inset:.08em; border-radius:50%; background:currentColor; clip-path:inset(0 0 0 50%)}
+.toplabel{font-weight:600; font-size:15px}
+
+.layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.38fr); gap:28px; margin-top:16px}
+
+.hero{position:relative; overflow:hidden; border-radius:26px; min-height:150px; background:linear-gradient(110deg,#1220e6 0%,#2f4ff0 55%,#5a86f2 100%); color:#fff; padding:28px 26px}
+.hero h1{margin:0; font-size:clamp(36px,5vw,54px); font-weight:800; letter-spacing:-.03em; line-height:1}
+.hero p{margin:10px 0 0; font-size:16px; font-weight:600}
+.hero p span{opacity:.35; font-style:italic; font-weight:400; margin-left:8px}
+.hero .deco{position:absolute; opacity:.3; font-style:italic; font-size:18px}
+.hero .dotrow{position:absolute; display:flex; gap:22px}
+.hero .dotrow i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
+.sparkle{position:absolute; color:#f5c24c}
+.stack{position:absolute; right:26px; top:22px; width:118px; height:104px}
+.stack span{position:absolute; inset:0; border-radius:14px; background:#fff}
+.stack span:nth-child(1){transform:rotate(-10deg) translate(-8px,6px); background:#b4ccf6}
+.stack span:nth-child(2){transform:rotate(-3deg); background:#f5c24c}
+.stack span:nth-child(3){transform:rotate(7deg) translate(6px,-2px); display:grid; place-items:center; color:#1d33d8; font-weight:800; font-size:22px; font-style:italic}
+
+.rules{margin-top:14px; border:2px solid var(--blue2); border-radius:16px; padding:14px 18px; display:flex; gap:14px; align-items:flex-start; font-size:16px; line-height:1.5; background:var(--card)}
+.rules .ico{font-size:30px; line-height:1}
+.rules strong{color:var(--link); font-weight:700}
+
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+.stat{background:var(--tint); border:2px solid var(--tint-line); border-radius:16px; padding:10px 6px; text-align:center; color:var(--ink-soft); font-size:14px}
+.stat b{display:block; color:var(--ink); font-size:24px; font-weight:800}
+
+.result{margin-top:16px; border:2px solid var(--tint-line); border-radius:22px; overflow:hidden; background:var(--card)}
+.result .head{background:linear-gradient(180deg,#1124e6 0%,#3d68f2 100%); color:#fff; text-align:center; font-weight:700; font-size:18px; padding:14px}
+.result .body{padding:18px 18px 14px}
+.rtop{display:flex; gap:16px; align-items:flex-start}
+.ring{flex:none; width:62px; height:62px}
+.ring circle{fill:none; stroke-width:7}
+.ring .bgc{stroke:var(--tint-line)}
+.ring .fg{stroke:var(--done); stroke-linecap:round; transition:stroke-dashoffset .4s}
+.ring text{fill:var(--ink); font:800 15px "Golos Text",sans-serif}
+.rtitle{font-size:clamp(20px,2.4vw,25px); font-weight:800; color:var(--link); margin:0; letter-spacing:-.01em}
+.rsub{margin:4px 0 0; color:var(--muted); font-size:15px; line-height:1.4}
+.topics{display:grid; gap:8px; margin-top:16px}
+.trow{display:grid; grid-template-columns:120px 1fr 44px; gap:10px; align-items:center; font-size:14px; color:var(--ink-soft)}
+.bar{height:10px; border-radius:6px; background:var(--tint); overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:var(--done); border-radius:6px; transition:width .4s}
+.trow b{color:var(--ink); text-align:right; font-weight:700}
+.rfoot{display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap}
+.rfoot .logo{font-size:18px}
+.rfoot small{color:var(--muted); font-size:13px}
+
+.btn{padding:14px; border-radius:16px; cursor:pointer; background:var(--tint); border:2px solid var(--tint-line); color:var(--link); font:700 17px "Golos Text",system-ui,sans-serif}
+.btn:hover{border-color:var(--blue2)}
+.restart{margin-top:14px; width:100%}
+
+/* play area */
+.play{display:flex; flex-direction:column; gap:14px}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{padding:8px 14px; border-radius:999px; border:2px solid var(--tint-line); background:var(--tint); color:var(--ink-soft); font:600 14px "Golos Text",sans-serif; cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--done); border-color:var(--done); color:#fff}
+.progress{height:12px; border-radius:8px; background:var(--tint); border:2px solid var(--tint-line); overflow:hidden}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue2),var(--done)); transition:width .3s}
+.meta{display:flex; justify-content:space-between; color:var(--muted); font-size:14px; font-weight:500}
+
+.scene{perspective:1400px; min-height:360px; height:clamp(340px,44vw,460px)}
+.flip{position:relative; width:100%; height:100%; -webkit-transform-style:preserve-3d; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1); cursor:pointer; border:0; background:none; padding:0; font:inherit; color:inherit; text-align:inherit}
+.flip.flipped{transform:rotateY(180deg)}
+.flip.noanim{transition:none}
+.scene.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0; transform:translateX(24px)}to{opacity:1; transform:none}}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:26px; padding:28px clamp(18px,3vw,40px); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:14px}
+.front{background:var(--tint); border:2px solid var(--tint-line)}
+.back{background:linear-gradient(135deg,#1124e6 0%,#3d68f2 100%); color:#fff; transform:rotateY(180deg); border:2px solid transparent}
+.tag{position:absolute; top:16px; left:18px; font-size:13px; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--card); color:var(--link); border:2px solid var(--tint-line)}
+.back .tag{background:rgba(255,255,255,.18); color:#fff; border-color:transparent}
+.hint{position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:13px; color:var(--muted)}
+.back .hint{color:rgba(255,255,255,.7)}
+.q{font-size:clamp(19px,2.3vw,27px); font-weight:600; line-height:1.35; max-width:30ch}
+.a{font-size:clamp(22px,2.8vw,32px); font-weight:800; line-height:1.3; max-width:26ch}
+.why{font-size:clamp(14px,1.5vw,17px); opacity:.85; line-height:1.45; max-width:40ch}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.1}
+.frac>span:first-child{border-bottom:2px solid currentColor; padding:0 .2em .05em}
+.frac>span:last-child{padding:.05em .2em 0}
+.m{font-style:italic; font-family:"Cambria Math","Times New Roman",Georgia,serif}
+
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.btn.no{color:var(--red); background:var(--red-bg); border-color:transparent}
+.btn.yes{color:var(--green); background:var(--green-bg); border-color:transparent}
+.btn.no:hover{border-color:var(--red)} .btn.yes:hover{border-color:var(--green)}
+.btn:disabled{opacity:.45; cursor:default}
+.keys{text-align:center; color:var(--muted); font-size:13px}
+.keys kbd{font:600 12px "Golos Text",sans-serif; padding:2px 7px; border-radius:6px; border:1px solid var(--tint-line); background:var(--tint)}
+
+.finish{display:none; border-radius:26px; background:var(--tint); border:2px solid var(--tint-line); padding:36px 24px; text-align:center; min-height:360px; flex-direction:column; justify-content:center; align-items:center; gap:10px}
+.finish.show{display:flex}
+.finish .big{font-size:56px; line-height:1}
+.finish h2{margin:0; font-size:clamp(24px,3vw,32px); font-weight:800}
+.finish p{margin:0; color:var(--ink-soft); font-size:16px; max-width:40ch; line-height:1.5}
+.finish .row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px}
+.btn.primary{background:var(--done); color:#fff; border-color:var(--done)}
+
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{display:contents}
+  .hero{order:-3}.rules{order:-2}.play{order:-1}
+  .stats,.result,.restart{order:1}
+  .keys{display:none}
+}
+@media (max-width:480px){
+  .stack{width:80px;height:72px;right:14px;top:auto;bottom:14px}
+  .trow{grid-template-columns:96px 1fr 40px; font-size:13px}
+  .face{padding:44px 16px 36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brandrow">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="logo" aria-label="znohub.">zn<b></b>hub.</div>
+    </div>
+    <div class="toplabel">Гра від куратора</div>
+  </header>
+
+  <main class="layout">
+    <div class="side">
+      <section class="hero">
+        <span class="dotrow" style="left:84px;top:30px" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dotrow" style="left:140px;bottom:30px" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="deco" style="left:50%;top:28px" aria-hidden="true">aₙ</span>
+        <span class="deco" style="left:44%;bottom:34px" aria-hidden="true">qⁿ⁻¹</span>
+        <span class="sparkle" style="left:58%;top:50px;font-size:26px" aria-hidden="true">✦</span>
+        <span class="sparkle" style="right:10px;bottom:30px;font-size:18px;color:#fff" aria-hidden="true">✦</span>
+        <div class="stack" aria-hidden="true"><span></span><span></span><span>Sₙ</span></div>
+        <h1>НМТ-Картки</h1>
+        <p>Прогресії та текстові задачі<span>d, q</span></p>
+      </section>
+
+      <div class="rules">
+        <span class="ico" aria-hidden="true">🗂️</span>
+        <div>Подумай над відповіддю, а потім <strong>натисни на картку, щоб перевернути</strong>. Чесно відміть «Знаю» або «Ще вчу» – картки, які ще вчиш, повернуться в кінець колоди. Усе разом займе 4–5 хвилин.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="sKnown">0</b>знаю</div>
+        <div class="stat"><b id="sLearn">0</b>ще вчу</div>
+        <div class="stat"><b id="sTime">0:00</b>час</div>
+      </div>
+
+      <section class="result" aria-live="polite">
+        <div class="head">Мої НМТ-Картки</div>
+        <div class="body">
+          <div class="rtop">
+            <svg class="ring" viewBox="0 0 62 62" aria-hidden="true">
+              <circle class="bgc" cx="31" cy="31" r="26"/>
+              <circle class="fg" id="ringFg" cx="31" cy="31" r="26" transform="rotate(-90 31 31)" stroke-dasharray="163.4" stroke-dashoffset="163.4"/>
+              <text id="ringTxt" x="31" y="36" text-anchor="middle">0%</text>
+            </svg>
+            <div>
+              <h2 class="rtitle" id="rTitle">Розминка перед стартом 🚀</h2>
+              <p class="rsub" id="rSub">Перегорни першу картку – і поїхали</p>
+            </div>
+          </div>
+          <div class="topics" id="topics"></div>
+          <div class="rfoot">
+            <div class="logo">zn<b></b>hub.</div>
+            <small>27.11.2026 · гра від куратора</small>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn restart" id="restart" type="button">Почати знову</button>
+    </div>
+
+    <section class="play" aria-label="Картки">
+      <div class="chips" id="chips" role="group" aria-label="Тема"></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+      <div class="meta"><span id="counter">Картка 1 з 17</span><span id="left">Залишилось: 17</span></div>
+
+      <div class="scene" id="scene">
+        <div class="flip" id="flip" role="button" tabindex="0" aria-live="polite">
+          <div class="face front">
+            <span class="tag" id="tagF"></span>
+            <div class="q" id="q"></div>
+            <span class="hint">Натисни, щоб побачити відповідь</span>
+          </div>
+          <div class="face back">
+            <span class="tag" id="tagB"></span>
+            <div class="a" id="a"></div>
+            <div class="why" id="why"></div>
+            <span class="hint">Натисни, щоб повернути</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="finish" id="finish">
+        <div class="big" id="fEmoji">🏆</div>
+        <h2 id="fTitle">Колоду пройдено!</h2>
+        <p id="fText"></p>
+        <div class="row">
+          <button class="btn primary" id="fAgain" type="button">Пройти ще раз</button>
+          <button class="btn" id="fMissed" type="button">Повторити складні</button>
+        </div>
+      </div>
+
+      <div class="actions" id="actions">
+        <button class="btn no" id="no" type="button">Ще вчу</button>
+        <button class="btn yes" id="yes" type="button">Знаю</button>
+      </div>
+      <div class="keys"><kbd>Пробіл</kbd> перевернути · <kbd>←</kbd> ще вчу · <kbd>→</kbd> знаю</div>
+    </section>
+  </main>
+</div>
+
+<script>
+const F = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const M = s => `<span class="m">${s}</span>`;
+const TOPICS = {ar:"Арифметична", geo:"Геометрична", txt:"Текстові задачі"};
+
+const CARDS = [
+  {t:"ar", q:`Що розраховує формула ${F(M("a")+"₁ + "+M("a")+"ₙ","2")} · ${M("n")}?`,
+   a:`Суму перших ${M("n")} членів арифметичної прогресії ${M("S")}ₙ`, w:"Середнє першого й останнього члена, помножене на їхню кількість."},
+  {t:"ar", q:`Як записати ${M("n")}-й член арифметичної прогресії?`,
+   a:`${M("a")}ₙ = ${M("a")}₁ + ${M("d")}(${M("n")} − 1)`, w:`До першого члена додаємо різницю ${M("d")} стільки разів, скільки кроків від нього.`},
+  {t:"ar", q:`${M("a")}₁ = 3, ${M("d")} = 4. Знайди ${M("a")}₅.`,
+   a:`${M("a")}₅ = 19`, w:"3 + 4 · (5 − 1) = 3 + 16 = 19"},
+  {t:"ar", q:`${M("a")}₂ = 7, ${M("a")}₃ = 11. Чому дорівнює ${M("d")}?`,
+   a:`${M("d")} = 4`, w:`Різниця – це наступний член мінус попередній: 11 − 7.`},
+  {t:"ar", q:`Що розраховує формула ${F("2"+M("a")+"₁ + "+M("d")+"("+M("n")+" − 1)","2")} · ${M("n")}?`,
+   a:`Теж суму перших ${M("n")} членів арифметичної прогресії`, w:`Зручна, коли відомі ${M("a")}₁ і ${M("d")}, а ${M("a")}ₙ – ні.`},
+  {t:"ar", q:`Члени арифметичної прогресії: 5; ${M("x")}; 13. Знайди ${M("x")}.`,
+   a:`${M("x")} = 9`, w:`Кожен член – середнє арифметичне сусідів: ${F("5 + 13","2")} = 9.`},
+
+  {t:"geo", q:`Як записати ${M("n")}-й член геометричної прогресії?`,
+   a:`${M("b")}ₙ = ${M("b")}₁ · ${M("q")}<sup>${M("n")} − 1</sup>`, w:`Перший член множимо на знаменник ${M("q")} стільки разів, скільки кроків.`},
+  {t:"geo", q:`Що розраховує формула ${F(M("b")+"₁("+M("q")+"<sup>"+M("n")+"</sup> − 1)",M("q")+" − 1")}?`,
+   a:`Суму перших ${M("n")} членів геометричної прогресії`, w:`Працює, коли ${M("q")} ≠ 1.`},
+  {t:"geo", q:`${M("b")}₁ = 2, ${M("q")} = 3. Знайди ${M("b")}₄.`,
+   a:`${M("b")}₄ = 54`, w:"2 · 3³ = 2 · 27 = 54"},
+  {t:"geo", q:`${M("b")}₁ = 5, ${M("b")}₂ = 10. Чому дорівнює ${M("q")}?`,
+   a:`${M("q")} = 2`, w:`Знаменник – це наступний член поділити на попередній: 10 : 5.`},
+  {t:"geo", q:`Що розраховує формула ${F(M("b")+"₁","1 − "+M("q"))}, якщо |${M("q")}| < 1?`,
+   a:`Суму нескінченно спадної геометричної прогресії`, w:`Члени зменшуються, тому сума не росте безмежно.`},
+  {t:"geo", q:`Члени геометричної прогресії: 4; ${M("x")}; 9 (усі додатні). Знайди ${M("x")}.`,
+   a:`${M("x")} = 6`, w:`${M("b")}ₙ² = ${M("b")}ₙ₋₁ · ${M("b")}ₙ₊₁, тож ${M("x")}² = 36.`},
+
+  {t:"txt", q:"Ціна товару 200 грн зросла на 10 %. Яка нова ціна?",
+   a:"220 грн", w:"10 % від 200 – це 20 грн, отже 200 + 20 = 220."},
+  {t:"txt", q:`Відомі шлях ${M("s")} і швидкість ${M("v")}. Як знайти час ${M("t")}?`,
+   a:`${M("t")} = ${F(M("s"),M("v"))}`, w:`Із формули ${M("s")} = ${M("v")} · ${M("t")}.`},
+  {t:"txt", q:"Власна швидкість човна 10 км/год, швидкість течії 2 км/год. Яка швидкість проти течії?",
+   a:"8 км/год", w:"Проти течії віднімаємо: 10 − 2. За течією було б 12."},
+  {t:"txt", q:"Одна труба наповнює басейн за 6 год, друга – за 3 год. За скільки годин наповнять разом?",
+   a:"За 2 години", w:`За годину разом: ${F("1","6")} + ${F("1","3")} = ${F("1","2")} басейну.`},
+  {t:"txt", q:"Поклали 1000 грн під 10 % річних (відсотки нараховуються на нову суму щороку). Скільки буде через 2 роки?",
+   a:"1210 грн", w:"Це геометрична прогресія з q = 1,1: 1000 · 1,1² = 1210."}
+];
+
+const $ = id => document.getElementById(id);
+let filter = "all", deck = [], pos = 0, flipped = false;
+let known = new Set(), learnCount = 0, firstTry = new Set(), seen = new Set(), missed = new Set();
+let startT = null, endT = null, timer = null;
+
+function buildChips(){
+  const opts = [["all","Усі теми"], ...Object.entries(TOPICS)];
+  $("chips").innerHTML = "";
+  opts.forEach(([k,label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", k === filter);
+    b.onclick = () => { filter = k; buildChips(); start(); };
+    $("chips").appendChild(b);
+  });
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pool(){ return CARDS.map((c,i)=>i).filter(i => filter==="all" || CARDS[i].t===filter); }
+
+function start(only){
+  deck = shuffle(only ? [...only] : pool());
+  pos = 0; known = new Set(); learnCount = 0; firstTry = new Set(); seen = new Set(); missed = new Set();
+  startT = null; endT = null; clearInterval(timer); $("sTime").textContent = "0:00";
+  $("finish").classList.remove("show"); $("scene").style.display = ""; $("actions").style.display = "";
+  show();
+}
+function fmt(ms){ const s=Math.floor(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function tick(){ $("sTime").textContent = fmt((endT||Date.now())-startT); }
+
+function show(){
+  flipped = false; $("flip").classList.remove("flipped");
+  const total = new Set(deck).size + known.size;
+  if (pos >= deck.length){ finish(); return; }
+  const c = CARDS[deck[pos]];
+  $("tagF").textContent = $("tagB").textContent = TOPICS[c.t];
+  $("q").innerHTML = c.q; $("a").innerHTML = c.a; $("why").innerHTML = c.w;
+  const remaining = deck.length - pos;
+  $("counter").textContent = `Вивчено ${known.size} з ${known.size + new Set(deck.slice(pos)).size}`;
+  $("left").textContent = `Залишилось: ${remaining}`;
+  updateStats();
+}
+function doFlip(){
+  if (pos >= deck.length) return;
+  if (!startT){ startT = Date.now(); timer = setInterval(tick, 1000); }
+  flipped = !flipped; $("flip").classList.toggle("flipped", flipped);
+}
+function answer(ok){
+  if (pos >= deck.length) return;
+  if (!startT){ startT = Date.now(); timer = setInterval(tick, 1000); }
+  const id = deck[pos];
+  if (ok){ known.add(id); if (!seen.has(id)) firstTry.add(id); }
+  else { learnCount++; missed.add(id); deck.push(id); }
+  seen.add(id); pos++;
+  const f = $("flip"), sc = $("scene");
+  f.classList.add("noanim");
+  f.classList.remove("flipped"); flipped = false;
+  show();
+  void f.offsetWidth;
+  f.classList.remove("noanim");
+  sc.classList.remove("enter"); void sc.offsetWidth; sc.classList.add("enter");
+}
+function finish(){
+  endT = Date.now(); clearInterval(timer); if (startT) tick();
+  $("scene").style.display = "none"; $("actions").style.display = "none"; $("finish").classList.add("show");
+  const total = known.size, ft = firstTry.size;
+  const pct = total ? Math.round(ft/total*100) : 0;
+  $("fEmoji").textContent = pct >= 85 ? "🏆" : pct >= 60 ? "💪" : "📚";
+  $("fTitle").textContent = "Колоду пройдено!";
+  $("fText").textContent = `З першого разу: ${ft} з ${total}. Час: ${startT ? fmt(endT-startT) : "0:00"}.` + (missed.size ? " Складні картки можна прогнати ще раз окремо." : " Жодної помилки – так тримати!");
+  $("fMissed").style.display = missed.size ? "" : "none";
+  updateStats();
+}
+function updateStats(){
+  $("sKnown").textContent = known.size; $("sLearn").textContent = learnCount;
+  const total = pool().length || 1;
+  const allTotal = known.size + new Set(deck.slice(pos)).size || 1;
+  const p = known.size / allTotal;
+  $("prog").style.width = (p*100)+"%";
+  const pctFirst = known.size ? firstTry.size / known.size : 0;
+  $("ringFg").style.strokeDashoffset = 163.4 * (1 - p);
+  $("ringTxt").textContent = Math.round(p*100) + "%";
+  let t, s;
+  if (known.size === 0){ t = "Розминка перед стартом 🚀"; s = "Перегорни першу картку – і поїхали"; }
+  else if (p < 1){ t = "Прогресія росте 📈"; s = `Уже ${known.size} з ${allTotal} – ${M("d")} > 0, продовжуй`; }
+  else if (pctFirst >= .85){ t = "Майстер прогресій 🏆"; s = "Формули й задачі – як таблиця множення"; }
+  else if (pctFirst >= .6){ t = "Впевнений рівень 💪"; s = "Ще трохи повторення – і буде ідеально"; }
+  else { t = "Фундамент закладено 📚"; s = "Повтори складні картки ще раз завтра"; }
+  $("rTitle").textContent = t; $("rSub").innerHTML = s;
+  const box = $("topics"); box.innerHTML = "";
+  Object.entries(TOPICS).forEach(([k,label]) => {
+    const ids = CARDS.map((c,i)=>i).filter(i=>CARDS[i].t===k);
+    const inPlay = filter==="all" || filter===k;
+    const got = ids.filter(i=>known.has(i)).length;
+    const row = document.createElement("div"); row.className = "trow";
+    row.innerHTML = `<span>${label}</span><div class="bar"><i style="width:${inPlay?got/ids.length*100:0}%"></i></div><b>${inPlay?got+"/"+ids.length:"–"}</b>`;
+    box.appendChild(row);
+  });
+}
+
+$("flip").onclick = doFlip;
+$("yes").onclick = () => answer(true);
+$("no").onclick = () => answer(false);
+$("restart").onclick = () => start();
+$("fAgain").onclick = () => start();
+$("fMissed").onclick = () => start([...missed]);
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest(".chip, .btn")) { if (e.key === " " || e.key === "Enter") return; }
+  if (e.key === " " || (e.key === "Enter" && e.target.id === "flip")){ e.preventDefault(); doFlip(); }
+  else if (e.key === "ArrowRight") answer(true);
+  else if (e.key === "ArrowLeft") answer(false);
+});
+buildChips(); start();
+</script>
+</body>
+</html>
